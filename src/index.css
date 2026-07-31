@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, h4, .font-serif-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-bengali {
+    font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+  }
+
+  .font-cinzel, .brand-sujog {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+/* Custom Brand Palette Classes from SUJOG Official Branding */
+.bg-cream {
+  background-color: #FAF7F2;
+}
+
+.bg-[#0F2C27] {
+  background-color: #0F2C27;
+}
+
+.bg-maroon {
+  background-color: #6B1224;
+}
+
+.text-maroon {
+  color: #6B1224;
+}
+
+.border-maroon {
+  border-color: #6B1224;
+}
+
+.text-gold {
+  color: #C5A059;
+}
+
+.bg-gold {
+  background-color: #C5A059;
+}
+
+.border-gold {
+  border-color: #C5A059;
+}
+
+.text-teal-dark {
+  color: #0F2C27;
+}
+
+.bg-teal-dark {
+  background-color: #0F2C27;
+}
+
+.border-teal-dark {
+  border-color: #0F2C27;
+}
+
+/* Subtle Alpana and Woven Saree Border Dividers */
+.alpana-divider {
+  height: 16px;
+  background-image: radial-gradient(circle at 50% 50%, #C5A059 1.5px, transparent 1.5px),
+                    radial-gradient(circle at 0% 50%, #0F2C27 1px, transparent 1px),
+                    radial-gradient(circle at 100% 50%, #0F2C27 1px, transparent 1px);
+  background-size: 24px 16px;
+  opacity: 0.35;
+}
+
+.saree-border-top {
+  border-top: 2px solid #C5A059;
+  box-shadow: 0 -2px 0 0 #0F2C27;
+}
+
+.saree-border-bottom {
+  border-bottom: 2px solid #C5A059;
+  box-shadow: 0 2px 0 0 #0F2C27;
+}
+
+/* Subtle woven texture background overlay */
+.woven-texture {
+  background-color: #FAF7F2;
+  background-image: radial-gradient(#C5A059 0.4px, transparent 0.4px), radial-gradient(#0F2C27 0.4px, #FAF7F2 0.4px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  background-opacity: 0.03;
+}
+
