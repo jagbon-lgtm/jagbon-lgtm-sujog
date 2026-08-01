@@ -48,6 +48,7 @@ export interface AppConfig {
   whatsapp: string;
   whatsappRaw: string;
   email: string;
+  formRecipientEmail?: string;
   googleFormEmbedUrl: string;
   socials: SocialLinks;
   founder: FounderInfo;

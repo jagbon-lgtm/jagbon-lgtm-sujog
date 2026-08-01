@@ -381,7 +381,7 @@ export const Home: React.FC = () => {
                 </span>
                 <span className="flex items-center space-x-1.5 bg-white px-3 py-1.5 rounded-md border border-[#C5A059]/30">
                   <Clock className="w-4 h-4 text-[#C5A059]" />
-                  <span>10:30 AM – 8:30 PM (Weekly Off Tuesday)</span>
+                  <span>{siteConfig.openingHours}</span>
                 </span>
               </div>
 

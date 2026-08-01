@@ -38,12 +38,13 @@ export const siteConfig: AppConfig = {
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.26284617415!2d77.0728!3d28.5919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b32d2038753%3A0xc33177892b1b6814!2sMahavir%20Enclave%20Part%201%2C%20New%20Delhi%2C%20Delhi%20110045!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
 
   // Store Hours & Contact Details
-  openingHours: "Monday to Sunday: 10:30 AM – 8:30 PM (Weekly Off on Tuesday)",
+  openingHours: "Tuesday to Sunday: 11:00 AM – 1:00 PM & 4:00 PM – 9:00 PM (Monday Closed)",
   phone: "(+91) 858.886.4841",
   phoneRaw: "+918588864841",
   whatsapp: "(+91) 858.886.4841",
   whatsappRaw: "918588864841",
   email: "info@sujog.in",
+  formRecipientEmail: "jagbon@gmail.com",
 
   /**
    * GOOGLE_FORM_EMBED_URL

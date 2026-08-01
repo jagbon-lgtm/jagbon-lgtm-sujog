@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { Collections } from './pages/Collections';
+import { OurInspiration } from './pages/OurInspiration';
 import { VisitUs } from './pages/VisitUs';
 import { ContactUs } from './pages/ContactUs';
 
@@ -18,6 +19,9 @@ const SEOManager: React.FC = () => {
     if (location.pathname === '/collections') {
       title = "Our Collections | SUJOG";
       description = "Explore Bengali sarees, kurtis, festive wear, artificial jewelry and matching accessories available at SUJOG in Mahavir Enclave, New Delhi.";
+    } else if (location.pathname === '/our-inspiration') {
+      title = "Our Inspiration | SUJOG Boutique";
+      description = "Inspired by Sree Sree Thakur Anukulchandra and blessed by Pujyapad Sree Sree Acharyadev, Satsang Deoghar. Learn about the guiding light behind SUJOG.";
     } else if (location.pathname === '/visit-us') {
       title = "Visit Us | SUJOG Boutique";
       description = "Find location, directions, opening hours and contact details for SUJOG Boutique in Bengali Colony, Mahavir Enclave Part-1, New Delhi.";
@@ -52,6 +56,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/collections" element={<Collections />} />
+            <Route path="/our-inspiration" element={<OurInspiration />} />
             <Route path="/visit-us" element={<VisitUs />} />
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="*" element={<Home />} />
