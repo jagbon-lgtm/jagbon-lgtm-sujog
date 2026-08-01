@@ -1,1 +1,1 @@
-toml [[headers]] for = "/*" # [headers.values] Content-Type = "text/javascript"
+```toml [[headers]] for = "/*" [headers.values] Content-Type = "text/javascript" ```
