@@ -49,7 +49,7 @@ export const Home: React.FC = () => {
 
           {/* Supporting Text */}
           <p className="mt-6 text-base sm:text-lg md:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-light">
-            Discover Bengali sarees, comfortable kurtis and thoughtfully selected accessories—all brought together in a warm and welcoming neighbourhood boutique.
+            Discover traditional sarees, comfortable kurtis and thoughtfully selected accessories, all brought together in a warm and welcoming neighbourhood boutique.
           </p>
 
           <p className="mt-3 text-xs sm:text-sm text-[#C5A059] font-semibold tracking-widest uppercase">
