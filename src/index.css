@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
-  
+
   h1, h2, h3, h4, .font-serif-heading {
     font-family: 'Cormorant Garamond', Georgia, serif;
   }
@@ -14,7 +19,46 @@
     font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
   }
 
-  .font-cinzel, .brand-sujog {
+  .font-hindi {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="hi"],
+  html[lang="hi"] body {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.68;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4,
+  html[lang="hi"] .font-serif-heading {
+    font-family: 'Noto Sans Devanagari', 'Cormorant Garamond', serif;
+    line-height: 1.32;
+  }
+
+  html[lang="bn"],
+  html[lang="bn"] body {
+    font-family: 'Noto Serif Bengali', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.72;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4,
+  html[lang="bn"] .font-serif-heading {
+    font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+    line-height: 1.34;
+  }
+
+  .font-cinzel,
+  .brand-sujog,
+  html[lang="hi"] .font-cinzel,
+  html[lang="bn"] .font-cinzel,
+  html[lang="hi"] .brand-sujog,
+  html[lang="bn"] .brand-sujog {
     font-family: 'Cinzel', serif;
   }
 }
@@ -22,10 +66,6 @@
 /* Custom Brand Palette Classes from SUJOG Official Branding */
 .bg-cream {
   background-color: #FAF7F2;
-}
-
-.bg-[#0F2C27] {
-  background-color: #0F2C27;
 }
 
 .bg-maroon {
@@ -90,6 +130,313 @@
   background-image: radial-gradient(#C5A059 0.4px, transparent 0.4px), radial-gradient(#0F2C27 0.4px, #FAF7F2 0.4px);
   background-size: 16px 16px;
   background-position: 0 0, 8px 8px;
-  background-opacity: 0.03;
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* SUJOG Express — transparent hero-overlay convoy with realistic waving fabric physics */
+@keyframes sujog-express-drive {
+  0% {
+    transform: translate3d(100vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-100% - 56px), 0, 0);
+  }
+}
+
+@keyframes sujog-express-drive-mobile {
+  0% {
+    transform: translate3d(100vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-100% - 40px), 0, 0);
+  }
+}
+
+@keyframes sujog-express-bounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(0, -1.7px, 0);
+  }
+  50% {
+    transform: translate3d(0, 0.5px, 0);
+  }
+  75% {
+    transform: translate3d(0, -1.3px, 0);
+  }
+}
+
+@keyframes sujog-express-wheel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes sujog-express-smoke {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  30% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, -18px, 0) scale(1.65);
+  }
+}
+
+@keyframes sujog-express-rope-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -1.2px, 0) rotate(-0.6deg);
+  }
+}
+
+/* Smooth wind-lift, subtle gust tension and organic pitch along banner */
+@keyframes sujog-express-banner-wave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewY(0deg) rotate(0deg) scaleX(1);
+  }
+  25% {
+    transform: translate3d(0, -1.8px, 0) skewY(0.95deg) rotate(-0.3deg) scaleX(0.994);
+  }
+  50% {
+    transform: translate3d(0, 0.7px, 0) skewY(-0.85deg) rotate(0.25deg) scaleX(1.006);
+  }
+  75% {
+    transform: translate3d(0, -1.2px, 0) skewY(0.65deg) rotate(-0.18deg) scaleX(0.997);
+  }
+}
+
+/* Traveling silk airflow ripple sheen (left → right) */
+@keyframes sujog-express-cloth-ripple {
+  0% {
+    transform: translate3d(-55%, 0, 0);
+  }
+  100% {
+    transform: translate3d(55%, 0, 0);
+  }
+}
+
+/* Traveling sinusoidal top/bottom woven cloth wave */
+@keyframes sujog-express-edge-scroll {
+  0% {
+    transform: translate3d(-64px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Lively forked pennant tail fluttering out of phase with main cloth */
+@keyframes sujog-express-tail-flutter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewY(0deg) scaleX(1);
+  }
+  28% {
+    transform: translate3d(0, -1.8px, 0) skewY(2.8deg) scaleX(0.94);
+  }
+  58% {
+    transform: translate3d(0, 1.4px, 0) skewY(-2.4deg) scaleX(1.04);
+  }
+  82% {
+    transform: translate3d(0, -0.8px, 0) skewY(1.5deg) scaleX(0.97);
+  }
+}
+
+.sujog-express-convoy {
+  animation: sujog-express-drive-mobile 11.5s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .sujog-express-convoy {
+    animation-name: sujog-express-drive;
+    animation-duration: 14.5s;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sujog-express-convoy {
+    animation-duration: 16s;
+  }
+}
+
+.sujog-express-speed-slow .sujog-express-convoy {
+  animation-duration: 14s;
+}
+
+@media (min-width: 768px) {
+  .sujog-express-speed-slow .sujog-express-convoy {
+    animation-duration: 19s;
+  }
+}
+
+.sujog-express-speed-fast .sujog-express-convoy {
+  animation-duration: 8.5s;
+}
+
+@media (min-width: 768px) {
+  .sujog-express-speed-fast .sujog-express-convoy {
+    animation-duration: 11.5s;
+  }
+}
+
+.sujog-express-truck-body {
+  animation: sujog-express-bounce 0.7s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.sujog-express-wheel {
+  animation: sujog-express-wheel 0.72s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sujog-express-puff {
+  animation: sujog-express-smoke 1.45s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sujog-express-puff-2 {
+  animation-delay: 0.48s;
+}
+
+.sujog-express-puff-3 {
+  animation-delay: 0.96s;
+}
+
+.sujog-express-rope {
+  animation: sujog-express-rope-sway 1.85s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.sujog-express-banner-wave {
+  animation: sujog-express-banner-wave 1.9s ease-in-out infinite;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.sujog-express-fabric-edge-track {
+  width: calc(100% + 64px);
+  background-repeat: repeat-x;
+  background-size: 64px 8px;
+  animation: sujog-express-edge-scroll 1.15s linear infinite;
+  will-change: transform;
+}
+
+.sujog-express-fabric-edge-top {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 4 Q16 0.6 32 4 T64 4 L64 8 L0 8 Z' fill='%23FFFDF9'/%3E%3Cpath d='M0 4 Q16 0.6 32 4 T64 4' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M0 6.1 Q16 2.7 32 6.1 T64 6.1' fill='none' stroke='%2385621E' stroke-opacity='0.28' stroke-width='0.9'/%3E%3C/svg%3E");
+}
+
+.sujog-express-fabric-edge-bottom {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 0 L64 0 L64 4 Q48 7.4 32 4 T0 4 Z' fill='%23F1E6CE'/%3E%3Cpath d='M0 4 Q16 7.4 32 4 T64 4' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M0 1.9 Q16 5.3 32 1.9 T64 1.9' fill='none' stroke='%2385621E' stroke-opacity='0.28' stroke-width='0.9'/%3E%3C/svg%3E");
+}
+
+.sujog-express-fabric {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf9 0%, #faf3e4 54%, #f1e6ce 100%);
+}
+
+.sujog-express-fabric::after {
+  content: '';
+  position: absolute;
+  inset: -4px -35%;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(133, 98, 30, 0.085) 20%,
+    rgba(255, 255, 255, 0.42) 34%,
+    rgba(133, 98, 30, 0.075) 48%,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(255, 255, 255, 0.3) 78%,
+    rgba(133, 98, 30, 0.06) 89%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: sujog-express-cloth-ripple 1.65s linear infinite;
+  will-change: transform;
+}
+
+.sujog-express-banner-tail {
+  animation: sujog-express-tail-flutter 1.45s ease-in-out infinite;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.sujog-express-paused .sujog-express-convoy,
+.sujog-express-paused .sujog-express-truck-body,
+.sujog-express-paused .sujog-express-wheel,
+.sujog-express-paused .sujog-express-puff,
+.sujog-express-paused .sujog-express-rope,
+.sujog-express-paused .sujog-express-banner-wave,
+.sujog-express-paused .sujog-express-fabric-edge-track,
+.sujog-express-paused .sujog-express-fabric::after,
+.sujog-express-paused .sujog-express-banner-tail {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sujog-express-overlay {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 8px 6px;
+  }
+  .sujog-express-convoy {
+    animation: none !important;
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    max-width: 100%;
+    justify-content: center;
+  }
+  .sujog-express-truck-body,
+  .sujog-express-wheel,
+  .sujog-express-rope,
+  .sujog-express-banner-wave,
+  .sujog-express-fabric-edge-track,
+  .sujog-express-banner-tail {
+    animation: none !important;
+    transform: none !important;
+  }
+  .sujog-express-fabric::after {
+    animation: none !important;
+    display: none !important;
+  }
+  .sujog-express-puff {
+    display: none !important;
+  }
+}
+
+
 

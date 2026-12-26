@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Temporary QC and development artifacts
+/screenshots.zip
+/screenshots/
+/.review-*/
+/.phase*_qc/
+/.playwright-cli/
+/archive/
+/.aistudio/

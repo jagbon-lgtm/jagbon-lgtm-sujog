@@ -1,0 +1,80 @@
+# SUJOG Boutique
+
+> SUJOG Boutique is a physical Indian ethnic fashion boutique in Mahavir Enclave Part-1, New Delhi, with a multilingual online digital showroom (English, Hindi, Bengali) offering traditional Indian sarees, Bengali sarees, women's kurtis, cotton kurtis, festive wear, Trendy AD Jewellery, Gold-Plated Jewellery, Oxidized Jewellery, and matching accessories.
+
+This site is a digital showroom — not a transactional e-commerce checkout. Website photographs showcase curated styles, collections, and styling inspiration. Customers confirm current availability, colours, sizes, and prices directly with the boutique through WhatsApp or in person.
+
+## Business Identity
+- Official Name: SUJOG Boutique (brand name: SUJOG; Bengali: সুযোগ; Hindi: सुयोग)
+- Founder: Sutapa Sanyal
+- Website: https://sujog.in/
+- Languages: English (https://sujog.in/), Hindi (https://sujog.in/hi/), Bengali (https://sujog.in/bn/)
+- WhatsApp & Phone: +91 85888 64841 (https://wa.me/918588864841)
+- Email: info@sujog.in
+- YouTube: https://www.youtube.com/@SujogBoutique
+- Instagram: https://www.instagram.com/sujog_boutique/
+- Facebook: https://www.facebook.com/people/Sujog/61592055046217/
+
+## Physical Boutique Location & Hours
+- Address: H3/92, Ground Floor, Bengali Colony, Near Kali Mandir, Mahavir Enclave Part-1, New Delhi – 110045, India
+- Opening Hours: Tuesday to Sunday, 11:00 AM – 1:00 PM & 4:00 PM – 9:00 PM (Monday Closed)
+- Google Maps Directions: https://www.google.com/maps/dir/?api=1&destination=Sujog+Boutique+Mahavir+Enclave+New+Delhi&destination_place_id=ChIJXwwPAF4bDTkR9jkUiIU1zJw
+- Note: SUJOG operates one physical boutique in New Delhi (welcoming nearby visitors from Mahavir Enclave, Dwarka, Palam, Dashrathpuri, Dabri and Janakpuri) and serves customers across Delhi-NCR (including South Delhi, East/North Delhi, Gurugram, Noida, Greater Noida, Faridabad, Ghaziabad and Indirapuram) and pan-India through WhatsApp-assisted delivery. These are customer/delivery markets, not additional boutique branches.
+
+## Product Categories
+- Traditional Indian Sarees (silk, Jamdani, Tant, Banarasi linen, cotton, festive drapes)
+- Bengali Sarees (Tant, Jamdani-style, Baluchari-style, Puja and cultural drapes)
+- Wedding Guest Sarees & Festive Sarees (Haldi, Mehendi, Sangeet, reception, Durga Puja, Diwali, Karwa Chauth, Navratri, Kali Puja, Poila Boishakh)
+- Women's Kurtis & Cotton Kurtis (single kurtis, kurti pant sets, 3-piece sets)
+- Trendy AD Jewellery (American Diamond fashion necklace sets, earrings, everyday styles)
+- Gold-Plated Jewellery (gold-plated fashion necklace sets, floral jhumkas, lattice bangles)
+- Oxidized Jewellery (oxidized-finish fashion necklace and earring sets with enamel-style accents)
+- Matching Ornaments & Accessories (Shakha Pola, bindis, cotton dupattas, potli bags, clutches, saree pins, hair accessories, bangles)
+
+## New Arrivals Collections
+- Pure Woollen Kantha & Patchwork Shawls from Shantiniketan — handcrafted winter shawls in black with red (`SJ-SHW-001`) and black with mustard (`SJ-SHW-002`): https://sujog.in/collections#new-arrivals
+- Handcrafted Kolkata Couple Sets — coordinated traditional saree and men's Panjabi sets featuring Kolkata-inspired motifs and Shantiniketan artwork (`SJ-CPL-001`, `SJ-CPL-002`; Panjabi sizes 40 & 42, custom sizing available on enquiry): https://sujog.in/collections#new-arrivals
+- Hand-Painted Dhonekhali Taant Sarees featuring Shantiniketan craftsmanship — traditional handloom Taant sarees with handcrafted fabric painting (`SJ-TNT-001`): https://sujog.in/traditional-indian-sarees#SJ-TNT-001 and https://sujog.in/bengali-sarees#SJ-TNT-001
+- New Arrivals & Unique Collection Showcase (all 5 handcrafted arrivals & video showcases): https://sujog.in/unique-collection#new-arrivals
+- Homepage New Arrivals Gallery: https://sujog.in/#new-arrivals-grid-heading
+
+## Approved Shipping & Payment Policies
+- Delivery Area: Pan-India shipping across India
+- Free Shipping (Delhi-NCR): Orders of ₹1,000 and above (final merchandise order value after applicable discounts)
+- Free Shipping (Rest of India): Orders of ₹5,000 and above (final merchandise order value after applicable discounts)
+- Below-Threshold Shipping: Confirmed individually through WhatsApp based on the customer's pincode
+- Online Payment Method: UPI only
+- Cash on Delivery (COD): Not available
+- Dispatch & Delivery Timelines: Confirmed individually through WhatsApp
+- International Shipping: Enquiries are welcome, subject to individual confirmation via WhatsApp
+
+## Key Canonical URLs
+- Home: https://sujog.in/
+- Collections: https://sujog.in/collections
+- Traditional Indian Sarees: https://sujog.in/traditional-indian-sarees
+- Bengali Sarees: https://sujog.in/bengali-sarees
+- Wedding Guest Sarees: https://sujog.in/wedding-guest-sarees
+- Festive Sarees: https://sujog.in/festive-sarees
+- Women's Kurtis: https://sujog.in/kurtis
+- Cotton Kurtis: https://sujog.in/cotton-kurtis
+- American Diamond Jewellery: https://sujog.in/american-diamond-jewellery
+- Gold-Plated Jewellery: https://sujog.in/gold-plated-jewellery
+- Oxidized Jewellery: https://sujog.in/oxidized-jewellery
+- Saree & Jewellery Matching Guide (incl. Trendy AD vs Gold-Plated vs Oxidized guide): https://sujog.in/saree-jewellery-matching-guide
+- Style with Sutapa (educational styling & fabric hub): https://sujog.in/style-with-sutapa
+- New Arrivals & Unique Collection (product gallery, video showcases & WhatsApp enquiry guide): https://sujog.in/unique-collection
+- Our Inspiration & Founder: https://sujog.in/our-inspiration#founder
+- Visit Us: https://sujog.in/visit-us
+- Delhi-NCR Shopping & Delivery Guide: https://sujog.in/delhi-ncr-shopping-delivery
+- Contact Us: https://sujog.in/contact-us
+- Privacy Policy: https://sujog.in/privacy-policy
+
+## Educational Guide Sections
+- Cotton vs Silk Sarees: https://sujog.in/traditional-indian-sarees#cotton-vs-silk
+- Saree Care & Storage: https://sujog.in/traditional-indian-sarees#saree-care-storage
+- Tant & Jamdani Guide: https://sujog.in/bengali-sarees#tant-and-jamdani-guide
+- Trendy AD vs Gold-Plated vs Oxidized Comparison: https://sujog.in/saree-jewellery-matching-guide#jewellery-comparison
+- Everyday vs Occasion-Wear Kurtis: https://sujog.in/kurtis#everyday-vs-occasion-kurtis
+- Cotton Kurti Care & Styling: https://sujog.in/cotton-kurtis#cotton-kurti-care-styling
+
+*Note: This file is an experimental summary of publicly visible information on https://sujog.in/ and is not a substitute for the live website or a live stock inventory.*

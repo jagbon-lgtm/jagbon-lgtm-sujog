@@ -1,36 +1,62 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Sparkles, Heart, Quote, ArrowRight, Compass } from 'lucide-react';
-import { siteConfig } from '../config';
+import { useLanguage } from '../i18n';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { getRouteSEO } from '../seo/seoConfig';
+import { trackConversionEvent } from '../utils/conversionEvents';
+import { WhatsAppButton } from '../components/WhatsAppButton';
+import { getLocalizedWhatsAppMessages } from '../utils/whatsapp';
+import { getResponsiveSrcSetWith1200 } from '../utils/responsiveImages';
+import { FOUNDER_BOUTIQUE_PHOTO } from '../data/boutiqueAssets';
 
 import thakurImg from '../assets/images/Sree Sree Thakur Anukulchandra.jpg';
 import acharyadevImg from '../assets/images/Sree Sree Acharyadev.jpeg';
 
 export const OurInspiration: React.FC = () => {
+  const location = useLocation();
+  const { language, t, localizeHref } = useLanguage();
+  const pageCopy = t.ourInspiration;
+
+  const routeSeo =
+    getRouteSEO(location.pathname) || getRouteSEO('/our-inspiration');
+  const collectionsTarget = localizeHref('/collections');
+  const visitTarget = localizeHref('/visit-us');
+  const whatsappMessages = getLocalizedWhatsAppMessages(language);
+  const suffixGap = (text?: string) =>
+    !text || /^[.,;:!?)\-–]/.test(text) ? '' : ' ';
+
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [location.pathname]);
 
   return (
     <div className="bg-[#FAF7F2] min-h-screen text-[#2D3748]">
-      
+
       {/* Hero Header Banner */}
       <section className="relative bg-[#0F2C27] text-white py-16 px-4 sm:px-6 lg:px-8 overflow-hidden border-b-4 border-[#C5A059]">
         {/* Subtle Background Ornamentation */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
-        
+
         <div className="max-w-4xl mx-auto text-center relative z-10 space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-xs font-semibold tracking-wider uppercase">
-            <Sparkles className="w-4 h-4 text-[#C5A059]" />
-            <span>Guiding Ideals & Spiritual Blessing</span>
+          <Breadcrumbs
+            items={routeSeo?.breadcrumbs || []}
+            variant="dark"
+          />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#0B201B]/80 border border-[#C5A059]/50 text-[#F3D89B] text-xs font-semibold tracking-wider uppercase">
+            <Sparkles className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+            <span>{pageCopy.hero.badge}</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide">
-            Our Inspiration
+            {pageCopy.hero.h1}
           </h1>
 
           <p className="text-sm sm:text-base text-gray-200 max-w-2xl mx-auto font-light leading-relaxed">
-            Rooted in the ideology of Kutir Udyog and blessed by divine affection, <span className="font-cinzel font-semibold text-[#C5A059]">SUJOG</span> is a humble tribute to self-reliance, craftsmanship, and purpose.
+            {pageCopy.hero.subtitlePrefix}{' '}
+            <span className="font-cinzel font-semibold text-[#C5A059]">SUJOG</span>
+            {suffixGap(pageCopy.hero.subtitleSuffix)}
+            {pageCopy.hero.subtitleSuffix}
           </p>
         </div>
       </section>
@@ -41,7 +67,7 @@ export const OurInspiration: React.FC = () => {
         {/* SECTION 1: Inspired by Sree Sree Thakur Anukulchandra */}
         <section className="bg-white rounded-3xl border border-[#C5A059]/30 p-6 sm:p-10 lg:p-12 shadow-md hover:shadow-lg transition-shadow">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
+
             {/* Image Box */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative group w-full max-w-sm">
@@ -49,16 +75,18 @@ export const OurInspiration: React.FC = () => {
                 <div className="relative bg-[#FAF7F2] p-3 rounded-2xl border border-[#C5A059]/40 shadow-md">
                   <img
                     src={thakurImg}
-                    alt="Param Premamay Sree Sree Thakur Anukulchandra"
+                    alt={pageCopy.thakurSection.imageAlt}
+                    width={720}
+                    height={704}
                     className="w-full h-auto max-h-[420px] object-cover rounded-xl shadow-sm"
                     loading="eager"
                   />
                   <div className="mt-3 text-center">
                     <span className="font-serif text-sm font-bold text-[#0F2C27] block">
-                      Param Premamay Sree Sree Thakur Anukulchandra
+                      {pageCopy.thakurSection.captionName}
                     </span>
-                    <span className="text-[11px] text-[#C5A059] font-medium block">
-                      Eternal Divine Light & Inspirer of Being and Becoming
+                    <span className="text-[11px] text-[#85621E] font-semibold block">
+                      {pageCopy.thakurSection.captionSubtitle}
                     </span>
                   </div>
                 </div>
@@ -67,21 +95,35 @@ export const OurInspiration: React.FC = () => {
 
             {/* Text Content */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#C5A059] uppercase tracking-widest">
+              <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#85621E] uppercase tracking-widest">
                 <Heart className="w-4 h-4 text-[#6B1224]" />
-                <span>Foundational Ideology</span>
+                <span>{pageCopy.thakurSection.eyebrow}</span>
               </div>
 
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F2C27] leading-tight border-b border-[#C5A059]/20 pb-3">
-                Inspired by Sree Sree Thakur Anukulchandra
+                {pageCopy.thakurSection.heading}
               </h2>
 
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span> draws its inspiration from the life-affirming ideology of Param Premamay Sree Sree Thakur Anukulchandra, who emphasised the dignity of purposeful work, self-reliance and service to society. His vision of <em className="font-serif text-[#0F2C27] font-semibold">Kutir Udyog</em> encouraged productive enterprise rooted in the home and the community, while <em className="font-serif text-[#0F2C27] font-semibold">Shilpa-Brata</em> regarded women’s creative and constructive work as a meaningful commitment to both their families and society.
+                {pageCopy.thakurSection.paragraph1Prefix ? (
+                  <>{pageCopy.thakurSection.paragraph1Prefix}{' '}</>
+                ) : null}
+                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>{' '}
+                {pageCopy.thakurSection.paragraph1BodyA}{' '}
+                <em className="font-serif text-[#0F2C27] font-semibold">
+                  {pageCopy.thakurSection.kutirTerm}
+                </em>{' '}
+                {pageCopy.thakurSection.paragraph1BodyB}{' '}
+                <em className="font-serif text-[#0F2C27] font-semibold">
+                  {pageCopy.thakurSection.shilpaTerm}
+                </em>{' '}
+                {pageCopy.thakurSection.paragraph1BodyC}
               </p>
 
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed bg-[#FAF7F2] p-4 rounded-xl border-l-4 border-[#C5A059]">
-                Inspired by these ideals, <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span> seeks to provide women with opportunities to express their skills, build confidence and move towards greater economic independence through clothing, embroidery, craftsmanship and other forms of creative work, while remaining true to their innate instincts, values and responsibilities.
+                {pageCopy.thakurSection.paragraph2Prefix}{' '}
+                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>{' '}
+                {pageCopy.thakurSection.paragraph2Suffix}
               </p>
             </div>
 
@@ -92,40 +134,64 @@ export const OurInspiration: React.FC = () => {
         {/* SECTION 2: A Blessing That Became Our Guiding Light */}
         <section className="bg-white rounded-3xl border border-[#C5A059]/30 p-6 sm:p-10 lg:p-12 shadow-md hover:shadow-lg transition-shadow">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
+
             {/* Text Content (Left on desktop) */}
             <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#C5A059] uppercase tracking-widest">
+              <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#85621E] uppercase tracking-widest">
                 <Compass className="w-4 h-4 text-[#0F2C27]" />
-                <span>The Origin & Divine Grace</span>
+                <span>{pageCopy.acharyadevSection.eyebrow}</span>
               </div>
 
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F2C27] leading-tight border-b border-[#C5A059]/20 pb-3">
-                A Blessing That Became Our Guiding Light
+                {pageCopy.acharyadevSection.heading}
               </h2>
 
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                The inspiration behind <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span> is also deeply connected with the loving guidance of Pujyapad Sree Sree Acharyadev, Satsang Deoghar. In 2006, Sutapa Sanyal embroidered a saree and had the privilege of showing her work to Pujyapad Acharyadev, lovingly known as Puj. Babai Da. Delighted by her craftsmanship, he affectionately encouraged and blessed her, saying:
+                {pageCopy.acharyadevSection.paragraph1Prefix ? (
+                  <>{pageCopy.acharyadevSection.paragraph1Prefix}{' '}</>
+                ) : null}
+                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>
+                {suffixGap(pageCopy.acharyadevSection.paragraph1Suffix)}
+                {pageCopy.acharyadevSection.paragraph1Suffix}
               </p>
 
-              {/* Quote Highlight Box */}
-              <div className="relative bg-[#0F2C27] text-white p-5 sm:p-6 rounded-2xl border-l-4 border-[#C5A059] shadow-inner my-4">
+              {/* Verbatim Quote Highlight Box */}
+              <div className="relative bg-[#0F2C27] text-white p-5 sm:p-6 rounded-2xl border-l-4 border-[#C5A059] shadow-inner my-4 space-y-2">
                 <Quote className="w-8 h-8 text-[#C5A059]/40 absolute top-3 right-3" />
-                <p className="font-serif text-lg sm:text-xl text-[#C5A059] italic font-semibold leading-snug">
-                  “Someday, you can open your own saree boutique.”
+                <p
+                  lang="en"
+                  className="font-serif text-lg sm:text-xl text-[#C5A059] italic font-semibold leading-snug pr-8"
+                >
+                  {pageCopy.acharyadevSection.verbatimQuote}
                 </p>
+                {pageCopy.acharyadevSection.quoteAttributionNote && (
+                  <p className="text-xs text-gray-200 font-light">
+                    {pageCopy.acharyadevSection.quoteAttributionNote}
+                  </p>
+                )}
               </div>
 
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                His words remained in her heart through the years, quietly nurturing a dream that would eventually take shape as <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>.
+                {pageCopy.acharyadevSection.paragraph2Prefix}{' '}
+                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>
+                {suffixGap(pageCopy.acharyadevSection.paragraph2Suffix)}
+                {pageCopy.acharyadevSection.paragraph2Suffix}
               </p>
 
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                On 14 July 2026, when the plan to establish <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span> was shared with Pujyapad Acharyadev, he was very happy to learn about the initiative and graciously blessed the endeavour.
+                {pageCopy.acharyadevSection.paragraph3Prefix}{' '}
+                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>
+                {suffixGap(pageCopy.acharyadevSection.paragraph3Suffix)}
+                {pageCopy.acharyadevSection.paragraph3Suffix}
               </p>
 
               <p className="text-sm sm:text-base text-gray-800 leading-relaxed bg-[#FAF7F2] p-4 rounded-xl border border-[#C5A059]/30 font-medium">
-                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span> is, therefore, more than a boutique. It is the fulfilment of a long-cherished aspiration, guided by his affection, encouragement and blessings. We begin this journey with profound gratitude, seeking to serve every customer with sincerity, warmth and care while creating meaningful opportunities for women, their families and the wider community.
+                {pageCopy.acharyadevSection.paragraph4Prefix ? (
+                  <>{pageCopy.acharyadevSection.paragraph4Prefix}{' '}</>
+                ) : null}
+                <span className="font-cinzel font-bold text-[#0F2C27]">SUJOG</span>
+                {suffixGap(pageCopy.acharyadevSection.paragraph4Suffix)}
+                {pageCopy.acharyadevSection.paragraph4Suffix}
               </p>
             </div>
 
@@ -136,16 +202,19 @@ export const OurInspiration: React.FC = () => {
                 <div className="relative bg-[#FAF7F2] p-3 rounded-2xl border border-[#C5A059]/40 shadow-md">
                   <img
                     src={acharyadevImg}
-                    alt="Pujyapad Sree Sree Acharyadev, Satsang Deoghar"
+                    alt={pageCopy.acharyadevSection.imageAlt}
+                    width={411}
+                    height={486}
                     className="w-full h-auto max-h-[420px] object-cover rounded-xl shadow-sm"
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="mt-3 text-center">
                     <span className="font-serif text-sm font-bold text-[#0F2C27] block">
-                      Pujyapad Sree Sree Acharyadev
+                      {pageCopy.acharyadevSection.captionName}
                     </span>
-                    <span className="text-[11px] text-[#C5A059] font-medium block">
-                      Satsang Deoghar • Guiding Light
+                    <span className="text-[11px] text-[#85621E] font-semibold block">
+                      {pageCopy.acharyadevSection.captionSubtitle}
                     </span>
                   </div>
                 </div>
@@ -155,28 +224,130 @@ export const OurInspiration: React.FC = () => {
           </div>
         </section>
 
+        {/* SECTION 3: Meet Sutapa, the Woman Behind SUJOG (Exclusive SJ-SUT-001 placement) */}
+        <section
+          id="founder"
+          aria-labelledby="founder-section-heading"
+          className="bg-white rounded-3xl border border-[#C5A059]/35 p-6 sm:p-10 lg:p-12 shadow-md"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5 flex justify-center">
+              <figure className="w-full max-w-sm bg-[#FAF7F2] p-3 rounded-2xl border border-[#C5A059]/45 shadow-sm">
+                <div className="aspect-square w-full overflow-hidden rounded-xl bg-white">
+                  <img
+                    src={FOUNDER_BOUTIQUE_PHOTO.imageUrl}
+                    srcSet={getResponsiveSrcSetWith1200(
+                      FOUNDER_BOUTIQUE_PHOTO.imageUrl
+                    )}
+                    sizes="(max-width: 639px) 84vw, (max-width: 1023px) 360px, 360px"
+                    alt={pageCopy.founderSection.imageAlt}
+                    width={FOUNDER_BOUTIQUE_PHOTO.width}
+                    height={FOUNDER_BOUTIQUE_PHOTO.height}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain object-center"
+                  />
+                </div>
+                <figcaption className="mt-3 text-center space-y-0.5">
+                  <span className="font-serif text-base font-bold text-[#0F2C27] block">
+                    {pageCopy.founderSection.name}
+                  </span>
+                  <span className="text-xs text-[#85621E] font-semibold block">
+                    {pageCopy.founderSection.designationPrefix}{' '}
+                    <span className="font-cinzel font-bold text-[#0F2C27]">
+                      SUJOG
+                    </span>{' '}
+                    {pageCopy.founderSection.designationSuffix}
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-xs font-bold text-[#85621E] uppercase tracking-[0.2em]">
+                {pageCopy.founderSection.eyebrow}
+              </p>
+
+              <h2
+                id="founder-section-heading"
+                className="font-serif text-2xl sm:text-3xl font-bold text-[#0F2C27] leading-tight border-b border-[#C5A059]/25 pb-3"
+              >
+                {pageCopy.founderSection.headingPrefix}{' '}
+                <span className="font-cinzel">SUJOG</span>
+                {suffixGap(pageCopy.founderSection.headingSuffix)}
+                {pageCopy.founderSection.headingSuffix}
+              </h2>
+
+              <div className="space-y-3 text-sm sm:text-base text-gray-700 leading-relaxed">
+                {pageCopy.founderSection.bioParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>
+                    {paragraph.includes('SUJOG')
+                      ? paragraph.split('SUJOG').map((part, pIdx, arr) => (
+                          <React.Fragment key={pIdx}>
+                            {part}
+                            {pIdx < arr.length - 1 && (
+                              <span className="font-cinzel font-semibold text-[#0F2C27]">
+                                SUJOG
+                              </span>
+                            )}
+                          </React.Fragment>
+                        ))
+                      : paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <WhatsAppButton
+                  label={pageCopy.founderSection.whatsappBtn}
+                  ariaLabel={pageCopy.founderSection.whatsappAria}
+                  message={whatsappMessages.founderConsultation}
+                  enquiryType="founder_consultation"
+                  buttonPlacement="inspiration_founder"
+                  variant="primary"
+                  className="w-full sm:w-auto px-6 py-3 text-sm whitespace-nowrap"
+                  iconClassName="w-5 h-5 shrink-0"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Bottom Call to Action */}
         <div className="bg-[#0F2C27] text-white rounded-3xl p-8 sm:p-10 text-center space-y-4 border-2 border-[#C5A059]/40 shadow-xl">
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#C5A059]">
-            Experience the Craft at <span className="font-cinzel font-bold text-white">SUJOG</span>
-          </h3>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#C5A059]">
+            {pageCopy.bottomCta.headingPrefix ? (
+              <>{pageCopy.bottomCta.headingPrefix}{' '}</>
+            ) : null}
+            <span className="font-cinzel font-bold text-white">SUJOG</span>
+            {suffixGap(pageCopy.bottomCta.headingSuffix)}
+            {pageCopy.bottomCta.headingSuffix}
+          </h2>
           <p className="text-sm text-gray-200 max-w-xl mx-auto font-light">
-            Discover our curated collections of authentic Bengali Sarees, daily-wear Kurtis, Festive Clothing, and Handcrafted Accessories.
+            {pageCopy.bottomCta.subtitle}
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/collections"
+              to={collectionsTarget.to}
               className="inline-flex items-center space-x-2 bg-[#C5A059] hover:bg-[#B08C45] text-[#0F2C27] px-6 py-3 rounded-xl font-bold text-sm tracking-wide transition-all shadow-md hover:shadow-lg"
             >
-              <span>Explore Our Collection</span>
+              <span>{pageCopy.bottomCta.exploreBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/visit-us"
+              to={visitTarget.to}
+              onClick={() =>
+                trackConversionEvent('visit_store_click', {
+                  page_path: location.pathname,
+                  page_language: language,
+                  button_placement: 'inspiration_cta',
+                  link_destination: 'visit_store',
+                })
+              }
               className="inline-flex items-center space-x-2 bg-transparent hover:bg-white/10 text-white border border-white/40 px-6 py-3 rounded-xl font-medium text-sm tracking-wide transition-all"
             >
-              <span>Visit Boutique Store</span>
+              <span>{pageCopy.bottomCta.visitBtn}</span>
             </Link>
           </div>
         </div>

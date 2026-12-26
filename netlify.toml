@@ -1,0 +1,432 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Valid public routes are output as static prerendered HTML files in dist/ (57 total):
+#   /                                    -> dist/index.html
+#   /collections                         -> dist/collections.html
+#   /traditional-indian-sarees           -> dist/traditional-indian-sarees.html
+#   /bengali-sarees                      -> dist/bengali-sarees.html
+#   /wedding-guest-sarees                -> dist/wedding-guest-sarees.html
+#   /festive-sarees                      -> dist/festive-sarees.html
+#   /saree-jewellery-matching-guide      -> dist/saree-jewellery-matching-guide.html
+#   /american-diamond-jewellery          -> dist/american-diamond-jewellery.html
+#   /gold-plated-jewellery               -> dist/gold-plated-jewellery.html
+#   /oxidized-jewellery                  -> dist/oxidized-jewellery.html
+#   /kurtis                              -> dist/kurtis.html
+#   /cotton-kurtis                       -> dist/cotton-kurtis.html
+#   /style-with-sutapa                   -> dist/style-with-sutapa.html
+#   /unique-collection                   -> dist/unique-collection.html
+#   /our-inspiration                     -> dist/our-inspiration.html
+#   /visit-us                            -> dist/visit-us.html
+#   /delhi-ncr-shopping-delivery         -> dist/delhi-ncr-shopping-delivery.html
+#   /contact-us                          -> dist/contact-us.html
+#   /privacy-policy                      -> dist/privacy-policy.html
+#   /hi/                                 -> dist/hi/index.html
+#   /hi/collections                      -> dist/hi/collections.html
+#   /hi/traditional-indian-sarees        -> dist/hi/traditional-indian-sarees.html
+#   /hi/bengali-sarees                   -> dist/hi/bengali-sarees.html
+#   /hi/wedding-guest-sarees             -> dist/hi/wedding-guest-sarees.html
+#   /hi/festive-sarees                   -> dist/hi/festive-sarees.html
+#   /hi/saree-jewellery-matching-guide   -> dist/hi/saree-jewellery-matching-guide.html
+#   /hi/american-diamond-jewellery       -> dist/hi/american-diamond-jewellery.html
+#   /hi/gold-plated-jewellery            -> dist/hi/gold-plated-jewellery.html
+#   /hi/oxidized-jewellery               -> dist/hi/oxidized-jewellery.html
+#   /hi/kurtis                           -> dist/hi/kurtis.html
+#   /hi/cotton-kurtis                    -> dist/hi/cotton-kurtis.html
+#   /hi/style-with-sutapa                -> dist/hi/style-with-sutapa.html
+#   /hi/unique-collection                -> dist/hi/unique-collection.html
+#   /hi/our-inspiration                  -> dist/hi/our-inspiration.html
+#   /hi/visit-us                         -> dist/hi/visit-us.html
+#   /hi/delhi-ncr-shopping-delivery      -> dist/hi/delhi-ncr-shopping-delivery.html
+#   /hi/contact-us                       -> dist/hi/contact-us.html
+#   /hi/privacy-policy                   -> dist/hi/privacy-policy.html
+#   /bn/                                 -> dist/bn/index.html
+#   /bn/collections                      -> dist/bn/collections.html
+#   /bn/traditional-indian-sarees        -> dist/bn/traditional-indian-sarees.html
+#   /bn/bengali-sarees                   -> dist/bn/bengali-sarees.html
+#   /bn/wedding-guest-sarees             -> dist/bn/wedding-guest-sarees.html
+#   /bn/festive-sarees                   -> dist/bn/festive-sarees.html
+#   /bn/saree-jewellery-matching-guide   -> dist/bn/saree-jewellery-matching-guide.html
+#   /bn/american-diamond-jewellery       -> dist/bn/american-diamond-jewellery.html
+#   /bn/gold-plated-jewellery            -> dist/bn/gold-plated-jewellery.html
+#   /bn/oxidized-jewellery               -> dist/bn/oxidized-jewellery.html
+#   /bn/kurtis                           -> dist/bn/kurtis.html
+#   /bn/cotton-kurtis                    -> dist/bn/cotton-kurtis.html
+#   /bn/style-with-sutapa                -> dist/bn/style-with-sutapa.html
+#   /bn/unique-collection                -> dist/bn/unique-collection.html
+#   /bn/our-inspiration                  -> dist/bn/our-inspiration.html
+#   /bn/visit-us                         -> dist/bn/visit-us.html
+#   /bn/delhi-ncr-shopping-delivery      -> dist/bn/delhi-ncr-shopping-delivery.html
+#   /bn/contact-us                       -> dist/bn/contact-us.html
+#   /bn/privacy-policy                   -> dist/bn/privacy-policy.html
+#
+# Netlify's native static file handling (with Pretty URLs enabled) serves each
+# prerendered file directly at its clean canonical URL with HTTP 200, without
+# per-route rewrites or explicit trailing-slash redirects.
+
+# Unknown paths that do not match any static asset or prerendered route
+# serve the branded static 404 page with a genuine HTTP 404 status.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+  force = false
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/og-boutique.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+[[headers]]
+  for = "/favicon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Note: Individual Netlify Functions control their own Cache-Control and
+# Netlify-CDN-Cache-Control headers per status code (e.g. youtube-feed caches
+# complete HTTP 200 public playlist responses for 1 hour at the CDN while
+# sending no-store on errors, partial failures, or missing credentials).
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/collections"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/our-inspiration"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/visit-us"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/contact-us"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/traditional-indian-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/american-diamond-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/kurtis"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bengali-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/cotton-kurtis"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/style-with-sutapa"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/unique-collection"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/wedding-guest-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/festive-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/saree-jewellery-matching-guide"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/collections"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/traditional-indian-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/bengali-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/kurtis"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/cotton-kurtis"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/american-diamond-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/style-with-sutapa"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/unique-collection"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/our-inspiration"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/visit-us"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/contact-us"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/wedding-guest-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/festive-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/saree-jewellery-matching-guide"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/collections"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/traditional-indian-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/bengali-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/kurtis"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/cotton-kurtis"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/american-diamond-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/style-with-sutapa"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/unique-collection"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/our-inspiration"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/visit-us"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/contact-us"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/wedding-guest-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/festive-sarees"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/saree-jewellery-matching-guide"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/privacy-policy"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/privacy-policy"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/privacy-policy"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/gold-plated-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/gold-plated-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/gold-plated-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/oxidized-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/oxidized-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/oxidized-jewellery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/delhi-ncr-shopping-delivery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/hi/delhi-ncr-shopping-delivery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/bn/delhi-ncr-shopping-delivery"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+

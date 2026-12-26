@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "SUJOG Boutique",
+  "description": "Discover Bengali sarees, everyday kurtis and matching jewellery at SUJOG Boutique in Mahavir Enclave, New Delhi.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
